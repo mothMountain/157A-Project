@@ -45,6 +45,6 @@ public class LibDatabase {
 
            } catch (SQLException e) {
                System.err.println("Failed to create table: " + e.getMessage());
-           }
+        }
     }
 }
