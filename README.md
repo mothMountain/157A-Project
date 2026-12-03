@@ -19,23 +19,24 @@ book availability.
 ii. Allow staff to query and locate books across multiple branches.
 iii. Calculate and log fines for overdue books.
 Proposed Database Schema:
-○ Entities: Books, Members, BorrowRecords, Employees, Branch, Fines
+○ Entities: Authors, BookAuthor, Books, Members, BorrowRecords, Branch, Fines, BookCopy
 ○ Attributes:
-i. Books: BookID, BranchID, Title, Author, Genre;
-ii. Members: MemberID, Name, Contact;
-iii. BorrowRecords: RecordID, MemberID, BookID, BorrowTime,
-CheckoutDate
-iv. Employees: EmployeeID, BranchID, Name, WorkHours, Salary:
-v. Branch: BranchID, Address, Name, Phone
-vi. Fines: FineID, BookID, RecordID, FineType, Amount, PaidStatus,
-PaymentDate
+i. Authors: AuthorID, FirstName, LastName, Bio
+ii. BookAuthor: AuthorID, BookID
+iii. Books: BookID, Title, Genre, ISBN
+iv. Members: MemberID, Name, Contact
+v. BorrowRecords: RecordID, MemberID, CopyID, CheckoutBranchID, ReturnBranchID, BorrowTime, CheckoutDate
+vi. Branch: BranchID, Address, Name, Phone
+vii. Fines: FineID, RecordID, FineType, Amount, PaidStatus, PaymentDate
+viii. BookCopy: CopyID, BookID, BranchID
 ○ Relationships:
 i. A one-to-many relationship between Members and BorrowRecords
-ii. A one-to-many relationship between Branch and Book
-iii. A one-to-many relationship between Branch and Employees
-iv. A one-to-many relationship between Books and BorrowRecords
-v. A one-to-many relationship between BorrowRecords and Fines (A
-BorrowRecord can have multiple fines e.g. overdue, book damage)
+ii. A one-to-one relationship between Branch and BookCopy
+iii. A one-to-many relationship between Books and BookCopy
+iv. A one-to-many relationship between BookCopy and BorrowRecords
+v. A one-to-many relationship between BorrowRecords and Fines (A BorrowRecord can have multiple fines e.g. overdue, book damage)
+vi. A one-to-many relationship between Books and BookAuthor
+vii. A one-to-many relationship between Authors and BookAuthor
 Functional Requirements:
 ○ User Description: Library staff will use the system to do day to day operations
 like check books in and out, manage members, handle fines, and locate physical
