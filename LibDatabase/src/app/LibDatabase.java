@@ -36,7 +36,7 @@ public class LibDatabase {
                    CREATE TABLE IF NOT EXISTS members (
                        MemberID INT AUTO_INCREMENT PRIMARY KEY,
                        Name VARCHAR(50) NOT NULL,
-                       Contact VARCHAR(100) NOT NULL,
+                       Contact VARCHAR(100) NOT NULL
                        
                    )
                    """;
