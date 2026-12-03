@@ -15,7 +15,7 @@ public class LibDatabase {
         
         /* Runs deletion command at the start so we have a fresh db each time we run */
         
-        String sql = "DROP TABLE IF EXISTS users";
+        String sql = "DROP TABLE IF EXISTS members";
 
         try (Connection conn = DriverManager.getConnection(HOST_URL + DB_NAME, user, password);
         		Statement stmt = conn.createStatement()) {
@@ -33,15 +33,15 @@ public class LibDatabase {
                 Statement stmt = conn.createStatement()) {
 
                String createTableSql = """
-                   CREATE TABLE IF NOT EXISTS users (
-                       id INT AUTO_INCREMENT PRIMARY KEY,
-                       username VARCHAR(50) NOT NULL UNIQUE,
-                       email VARCHAR(100) NOT NULL,
-                       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                   CREATE TABLE IF NOT EXISTS members (
+                       MemberID INT AUTO_INCREMENT PRIMARY KEY,
+                       Name VARCHAR(50) NOT NULL,
+                       Contact VARCHAR(100) NOT NULL,
+                       
                    )
                    """;
                stmt.executeUpdate(createTableSql);
-               System.out.println("Table 'users' created successfully.");
+               System.out.println("Table 'members' created successfully.");
 
            } catch (SQLException e) {
                System.err.println("Failed to create table: " + e.getMessage());
