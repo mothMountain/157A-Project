@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+import javax.swing.SwingUtilities;
+
 public class LibDatabase {
     private static final String HOST_URL = "jdbc:mysql://localhost:3306/";
     private static final String DB_NAME = "mydb";
@@ -19,5 +21,10 @@ public class LibDatabase {
             System.err.println("Database setup failed: " + e.getMessage());
             e.printStackTrace();
         }
+        
+        SwingUtilities.invokeLater(() -> {
+            LibGUI app = new LibGUI();
+            app.setVisible(true);
+        });
     }
 }

@@ -28,27 +28,68 @@ public class LibGUI extends JFrame {
         mainPanel.add(label, BorderLayout.NORTH);
 
         
-        JTextArea textArea = new JTextArea("TEMP");
+        
+        JTextArea textArea = new JTextArea("TEMP: USE THIS TEXTBOX TO DISPLAY WHAT FUNCTIONS RETURN");
         textArea.setEditable(false);
         mainPanel.add(new JScrollPane(textArea), BorderLayout.CENTER);
 
         
+        //TODO: replace dialog box with function call
+        // this one should be an insert
+        // maybe adding new books or adding fines, or members (I can add more buttons for each different command)
         JButton createButton = new JButton("create");
-        createButton.addActionListener(e -> 
-            JOptionPane.showMessageDialog(this, "Button clicked!", "Info", JOptionPane.INFORMATION_MESSAGE)
+        createButton.addActionListener(e -> {
+        	JOptionPane.showMessageDialog(this, "U", "Info", JOptionPane.INFORMATION_MESSAGE);
+            
+        }
+            
         );
-        mainPanel.add(createButton, BorderLayout.SOUTH);
         
+        //TODO: add function call
+        // the function should be a search command
+        // either we could have the user type in an sql command (not user friendly)
+        // or we could only search one table (probably books) by one of it's values (ISBN?) 
         JButton readButton = new JButton("read");
-        readButton.addActionListener(e -> 
-            JOptionPane.showMessageDialog(this, "Button clicked!", "Info", JOptionPane.INFORMATION_MESSAGE)
+        readButton.addActionListener(e -> {
+            
+            textArea.setText("UPDATE TEST");
+        }
         );
-        mainPanel.add(readButton, BorderLayout.SOUTH);
+        //TODO: replace dialog box with function call
+        // update member info or fines?
+        //
+        JButton updateButton = new JButton("update");
+        updateButton.addActionListener(e -> {
+        	JOptionPane.showMessageDialog(this, "U", "Info", JOptionPane.INFORMATION_MESSAGE);
+            textArea.setText("SHOW UPDATED TABLE");
+        }
+            
+        );
+        //TODO: replace dialog box with function call
+        // delete fines or members? 
+        //
+        JButton deleteButton = new JButton("delete");
+        deleteButton.addActionListener(e -> {
+        	JOptionPane.showMessageDialog(this, "D", "Info", JOptionPane.INFORMATION_MESSAGE);
+            textArea.setText("SHOW UPDATED TABLE");
+        }
+            
+            
+        );
         
+        JPanel bottomPanel = new JPanel();
+        
+        bottomPanel.add(createButton);
+        bottomPanel.add(readButton);
+        bottomPanel.add(updateButton);
+        bottomPanel.add(deleteButton);
+        mainPanel.add(bottomPanel, BorderLayout.SOUTH);
 
         
         add(mainPanel);
     }
+	
+	//Use LibDatabase to run program, only run LibGUI to test
 	public static void main(String[] args) {
         
 
