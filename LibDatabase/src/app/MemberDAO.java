@@ -26,7 +26,7 @@ public class MemberDAO {
         try (Connection conn = DBConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                members.add(new Member(rs.getInt("MemberID"), rs.getString("Name"),
+                members.add(new Member(rs.getInt("MemberId"), rs.getString("Name"),
                         rs.getString("Contact")));
             }
         }
