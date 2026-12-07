@@ -213,7 +213,7 @@ public class LibGUI extends JFrame {
     			List<Book> searchedBook = bookDAO.searchBooks(userInput);
     			
     			for (Book foundBooks : searchedBook) {
-    				textArea.append(foundBooks.toString());
+    				textArea.append(foundBooks.toString() + '\n');
     			}
     		} catch (SQLException e2) {
     			// TODO Auto-generated catch block
