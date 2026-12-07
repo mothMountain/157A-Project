@@ -21,7 +21,9 @@ public class LibGUI extends JFrame {
     }
 	
 	private void initUI() {
-        
+		MemberDAO memberDAO = new MemberDAO();
+		
+		
         JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
@@ -33,7 +35,7 @@ public class LibGUI extends JFrame {
         
         JTextArea textArea = new JTextArea("Members \n");
         
-        MemberDAO memberDAO = new MemberDAO();
+        
 		try {
 			List<Member> startingMembers = memberDAO.getAllMembers();
 			
@@ -65,10 +67,20 @@ public class LibGUI extends JFrame {
         // the function should be a search command
         // either we could have the user type in an sql command (not user friendly)
         // or we could only search one table (probably books) by one of it's values (ISBN?) 
-        JButton readButton = new JButton("read");
+        JButton readButton = new JButton("read members");
         readButton.addActionListener(e -> {
             
-            textArea.setText("UPDATE TEST");
+            textArea.setText("Members \n");
+            try {
+    			List<Member> startingMembers = memberDAO.getAllMembers();
+    			
+    			for (Member startingMember : startingMembers) {
+    				textArea.append(startingMember.getName() + " " + startingMember.getMemberId() +"\n");
+    			}
+    		} catch (SQLException e2) {
+    			// TODO Auto-generated catch block
+    			e2.printStackTrace();
+    		}
         }
         );
         //TODO: replace dialog box with function call
@@ -88,6 +100,23 @@ public class LibGUI extends JFrame {
         deleteButton.addActionListener(e -> {
         	JOptionPane.showMessageDialog(this, "D", "Info", JOptionPane.INFORMATION_MESSAGE);
             textArea.setText("SHOW UPDATED TABLE");
+            
+            String userInput = JOptionPane.showInputDialog("delete which member? (please enter the ID):");
+            if (userInput != null) {
+            	 try {
+                     int n = Integer.parseInt(userInput.trim());
+                     memberDAO.deleteMember(n);
+                 } catch (NumberFormatException e2) {
+                     JOptionPane.showMessageDialog(null, "Invalid input. Please enter a whole number.", "Error", JOptionPane.ERROR_MESSAGE);
+                 } catch (SQLException e1) {
+					// TODO Auto-generated catch block
+					e1.printStackTrace();
+				}
+            	
+            } else {
+                
+            }
+            
         }
             
             
