@@ -4,3 +4,4 @@ LibDatabase/.settings/
 .project
 /bin/
 .classpath
+out/
