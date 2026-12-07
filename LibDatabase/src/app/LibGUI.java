@@ -40,7 +40,7 @@ public class LibGUI extends JFrame {
 			List<Member> startingMembers = memberDAO.getAllMembers();
 			
 			for (Member startingMember : startingMembers) {
-				textArea.append(startingMember.getName() + "\n");
+				textArea.append(startingMember.getName() +  " " + startingMember.getContact() + " " + startingMember.getMemberId() +"\n");
 			}
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
@@ -55,9 +55,21 @@ public class LibGUI extends JFrame {
         //TODO: replace dialog box with function call
         // this one should be an insert
         // maybe adding new books or adding fines, or members (I can add more buttons for each different command)
-        JButton createButton = new JButton("create");
+        JButton createButton = new JButton("create member");
         createButton.addActionListener(e -> {
-        	JOptionPane.showMessageDialog(this, "U", "Info", JOptionPane.INFORMATION_MESSAGE);
+        	String userName = JOptionPane.showInputDialog("please enter their name:");
+        	String userContact = JOptionPane.showInputDialog("please enter their Contact:");
+            if (userName != null && userContact != null) {
+            	 try {
+            		 memberDAO.addMember(userName, userContact);
+                 }  catch (SQLException e1) {
+					// TODO Auto-generated catch block
+					e1.printStackTrace();
+				}
+            	
+            	 
+            } 
+        	
             
         }
             
@@ -75,7 +87,7 @@ public class LibGUI extends JFrame {
     			List<Member> startingMembers = memberDAO.getAllMembers();
     			
     			for (Member startingMember : startingMembers) {
-    				textArea.append(startingMember.getName() + " " + startingMember.getMemberId() +"\n");
+    				textArea.append(startingMember.getName() + " " + startingMember.getContact() + " " + startingMember.getMemberId() +"\n");
     			}
     		} catch (SQLException e2) {
     			// TODO Auto-generated catch block
@@ -86,10 +98,47 @@ public class LibGUI extends JFrame {
         //TODO: replace dialog box with function call
         // update member info or fines?
         //
-        JButton updateButton = new JButton("update");
+        JButton updateButton = new JButton("update members");
         updateButton.addActionListener(e -> {
-        	JOptionPane.showMessageDialog(this, "U", "Info", JOptionPane.INFORMATION_MESSAGE);
-            textArea.setText("SHOW UPDATED TABLE");
+        	
+        	String userInput = JOptionPane.showInputDialog("update which member? (please enter the ID):");
+            if (userInput != null) {
+            	 try {
+                     int n = Integer.parseInt(userInput.trim());
+                     String userName = JOptionPane.showInputDialog("please enter their new name:");
+                 	 String userContact = JOptionPane.showInputDialog("please enter their new Contact:");
+                     if (userName != null && userContact != null) {
+                     	 
+                     		memberDAO.updateMember(n,userName,userContact);
+                     		 
+                          
+         				
+                     	
+                     	 
+                     } 
+                     
+                     
+                 } catch (NumberFormatException e2) {
+                     JOptionPane.showMessageDialog(null, "Invalid input. Please enter a whole number.", "Error", JOptionPane.ERROR_MESSAGE);
+                 } catch (SQLException e1) {
+					// TODO Auto-generated catch block
+					e1.printStackTrace();
+				}
+            	
+            	 
+            } 
+            
+            textArea.setText("Members \n");
+            try {
+    			List<Member> startingMembers = memberDAO.getAllMembers();
+    			
+    			for (Member startingMember : startingMembers) {
+    				textArea.append(startingMember.getName() + " " + startingMember.getContact() + " " + startingMember.getMemberId() +"\n");
+    			}
+    		} catch (SQLException e2) {
+    			// TODO Auto-generated catch block
+    			e2.printStackTrace();
+    		}
         }
             
         );
@@ -121,7 +170,7 @@ public class LibGUI extends JFrame {
     			List<Member> startingMembers = memberDAO.getAllMembers();
     			
     			for (Member startingMember : startingMembers) {
-    				textArea.append(startingMember.getName() + " " + startingMember.getMemberId() +"\n");
+    				textArea.append(startingMember.getName() + " " + startingMember.getContact() + " " + startingMember.getMemberId() +"\n");
     			}
     		} catch (SQLException e2) {
     			// TODO Auto-generated catch block
