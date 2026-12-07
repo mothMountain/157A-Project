@@ -22,7 +22,7 @@ public class LibGUI extends JFrame {
 	
 	private void initUI() {
 		MemberDAO memberDAO = new MemberDAO();
-		
+		BookDAO bookDAO = new BookDAO();
 		
         JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
@@ -203,6 +203,28 @@ public class LibGUI extends JFrame {
             
         );
         
+        JButton searchBooksButton = new JButton("search books");
+        searchBooksButton.addActionListener(e -> {
+        	
+        	String userInput = JOptionPane.showInputDialog("please enter the book's name or genre or ISBN");
+        	if (userInput != null) {
+        	textArea.setText("Books \n");
+            try {
+    			List<Book> searchedBook = bookDAO.searchBooks(userInput);
+    			
+    			for (Book foundBooks : searchedBook) {
+    				textArea.append(foundBooks.toString());
+    			}
+    		} catch (SQLException e2) {
+    			// TODO Auto-generated catch block
+    			e2.printStackTrace();
+    		}
+        	
+        }
+        }
+        );
+        
+        
         JPanel bottomPanel = new JPanel(new GridLayout(0, 4, 5, 5));
         
         bottomPanel.add(createButton);
@@ -210,8 +232,8 @@ public class LibGUI extends JFrame {
         bottomPanel.add(readButton);
         bottomPanel.add(updateButton);
         bottomPanel.add(deleteButton);
+        bottomPanel.add(searchBooksButton);
         
-        JScrollPane scrollPane = new JScrollPane(bottomPanel);
         mainPanel.add(bottomPanel, BorderLayout.SOUTH);
 
         
