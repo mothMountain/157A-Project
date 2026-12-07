@@ -87,8 +87,8 @@ public class DatabaseSetup {
                 AuthorID INT NOT NULL,
                 BookID INT NOT NULL,
                 PRIMARY KEY (AuthorID, BookID),
-                FOREIGN KEY (AuthorID) REFERENCES Authors(AuthorID),
-                FOREIGN KEY (BookID) REFERENCES Books(BookID)
+                FOREIGN KEY (AuthorID) REFERENCES Authors(AuthorID) ON DELETE CASCADE,
+                FOREIGN KEY (BookID) REFERENCES Books(BookID) ON DELETE CASCADE
             )
             """,
             """
@@ -111,8 +111,8 @@ public class DatabaseSetup {
                 CopyID INT AUTO_INCREMENT PRIMARY KEY,
                 BookID INT NOT NULL,
                 BranchID INT NOT NULL,
-                FOREIGN KEY (BookID) REFERENCES Books(BookID),
-                FOREIGN KEY (BranchID) REFERENCES Branch(BranchID)
+                FOREIGN KEY (BookID) REFERENCES Books(BookID) ON DELETE CASCADE,
+                FOREIGN KEY (BranchID) REFERENCES Branch(BranchID) ON DELETE CASCADE
             )
             """,
             """
@@ -124,10 +124,10 @@ public class DatabaseSetup {
                 ReturnBranchID INT NOT NULL,
                 BorrowTime TIME NOT NULL,
                 CheckoutDate DATE NOT NULL,
-                FOREIGN KEY (MemberID) REFERENCES Members(MemberID),
-                FOREIGN KEY (CopyID) REFERENCES BookCopy(CopyID),
-                FOREIGN KEY (CheckoutBranchID) REFERENCES Branch(BranchID),
-                FOREIGN KEY (ReturnBranchID) REFERENCES Branch(BranchID)
+                FOREIGN KEY (MemberID) REFERENCES Members(MemberID) ON DELETE CASCADE,
+                FOREIGN KEY (CopyID) REFERENCES BookCopy(CopyID) ON DELETE CASCADE,
+                FOREIGN KEY (CheckoutBranchID) REFERENCES Branch(BranchID) ON DELETE CASCADE,
+                FOREIGN KEY (ReturnBranchID) REFERENCES Branch(BranchID) ON DELETE CASCADE
             )
             """,
             """
@@ -138,7 +138,7 @@ public class DatabaseSetup {
                 Amount DECIMAL(8, 2) NOT NULL,
                 PaidStatus BOOLEAN NOT NULL,
                 PaymentDate DATE NOT NULL,
-                FOREIGN KEY (RecordID) REFERENCES BorrowRecords(RecordID)
+                FOREIGN KEY (RecordID) REFERENCES BorrowRecords(RecordID) ON DELETE CASCADE
             )
             """
         };
