@@ -75,11 +75,31 @@ public class LibGUI extends JFrame {
             
         );
         
+        JButton searchButton = new JButton("search members");
+        searchButton.addActionListener(e -> {
+        	
+        	String userInput = JOptionPane.showInputDialog("please enter the member's name or contact");
+        	if (userInput != null) {
+        	textArea.setText("Members \n");
+            try {
+    			List<Member> searchedMembers = memberDAO.searchMembers(userInput);
+    			
+    			for (Member startingMember : searchedMembers) {
+    				textArea.append(startingMember.getName() + " " + startingMember.getContact() + " " + startingMember.getMemberId() +"\n");
+    			}
+    		} catch (SQLException e2) {
+    			// TODO Auto-generated catch block
+    			e2.printStackTrace();
+    		}
+        	
+        }
+        }
+        );
         //TODO: add function call
         // the function should be a search command
         // either we could have the user type in an sql command (not user friendly)
         // or we could only search one table (probably books) by one of it's values (ISBN?) 
-        JButton readButton = new JButton("read members");
+        JButton readButton = new JButton("show all members");
         readButton.addActionListener(e -> {
             
             textArea.setText("Members \n");
@@ -183,12 +203,15 @@ public class LibGUI extends JFrame {
             
         );
         
-        JPanel bottomPanel = new JPanel();
+        JPanel bottomPanel = new JPanel(new GridLayout(0, 4, 5, 5));
         
         bottomPanel.add(createButton);
+        bottomPanel.add(searchButton);
         bottomPanel.add(readButton);
         bottomPanel.add(updateButton);
         bottomPanel.add(deleteButton);
+        
+        JScrollPane scrollPane = new JScrollPane(bottomPanel);
         mainPanel.add(bottomPanel, BorderLayout.SOUTH);
 
         
