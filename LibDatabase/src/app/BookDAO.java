@@ -40,7 +40,7 @@ public class BookDAO {
 
     //READ - search via title, genre or ISBN
     public List<Book> searchBooks(String keyword) throws SQLException {
-        String sql = "SELECT BookID, Title, Genre, ISBN FROM Books WHERE Title ? OR Genre LIKE ? OR ISBN LIKE ? ORDER BY Title";
+        String sql = "SELECT BookID, Title, Genre, ISBN FROM Books WHERE Title LIKE ? OR Genre LIKE ? OR ISBN LIKE ? ORDER BY Title";
         List<Book> books = new ArrayList<>();
         try (Connection conn = DBConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             String pattern = "%" + keyword + "%";
