@@ -96,10 +96,10 @@ public class LibGUI extends JFrame {
         //TODO: replace dialog box with function call
         // delete fines or members? 
         //
-        JButton deleteButton = new JButton("delete");
+        JButton deleteButton = new JButton("delete member");
         deleteButton.addActionListener(e -> {
-        	JOptionPane.showMessageDialog(this, "D", "Info", JOptionPane.INFORMATION_MESSAGE);
-            textArea.setText("SHOW UPDATED TABLE");
+        	
+            //textArea.setText("SHOW UPDATED TABLE");
             
             String userInput = JOptionPane.showInputDialog("delete which member? (please enter the ID):");
             if (userInput != null) {
@@ -113,9 +113,21 @@ public class LibGUI extends JFrame {
 					e1.printStackTrace();
 				}
             	
-            } else {
-                
-            }
+            	 
+            } 
+            
+            textArea.setText("Members \n");
+            try {
+    			List<Member> startingMembers = memberDAO.getAllMembers();
+    			
+    			for (Member startingMember : startingMembers) {
+    				textArea.append(startingMember.getName() + " " + startingMember.getMemberId() +"\n");
+    			}
+    		} catch (SQLException e2) {
+    			// TODO Auto-generated catch block
+    			e2.printStackTrace();
+    		}
+            
             
         }
             
