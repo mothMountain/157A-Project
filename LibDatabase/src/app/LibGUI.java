@@ -2,6 +2,8 @@ package app;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.SQLException;
+import java.util.List;
 
 public class LibGUI extends JFrame {
 	
@@ -29,7 +31,21 @@ public class LibGUI extends JFrame {
 
         
         
-        JTextArea textArea = new JTextArea("TEMP: USE THIS TEXTBOX TO DISPLAY WHAT FUNCTIONS RETURN");
+        JTextArea textArea = new JTextArea("Members \n");
+        
+        MemberDAO memberDAO = new MemberDAO();
+		try {
+			List<Member> startingMembers = memberDAO.getAllMembers();
+			
+			for (Member startingMember : startingMembers) {
+				textArea.append(startingMember.getName() + "\n");
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+        
+        
         textArea.setEditable(false);
         mainPanel.add(new JScrollPane(textArea), BorderLayout.CENTER);
 
