@@ -2,6 +2,7 @@ package app;
 
 import javax.swing.*;
 import java.awt.*;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -21,8 +22,13 @@ public class LibGUI extends JFrame {
     }
 	
 	private void initUI() {
-		MemberDAO memberDAO = new MemberDAO();
+		AuthorDAO authorDAO = new AuthorDAO();
+		BookCopyDAO bookCopyDAO = new BookCopyDAO();
 		BookDAO bookDAO = new BookDAO();
+		BorrowDAO borrowDAO = new BorrowDAO();
+		BranchDAO branchDAO = new BranchDAO();
+		FineDAO fineDAO = new FineDAO();
+		MemberDAO memberDAO = new MemberDAO();
 		
         JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
@@ -40,7 +46,7 @@ public class LibGUI extends JFrame {
 			List<Member> startingMembers = memberDAO.getAllMembers();
 			
 			for (Member startingMember : startingMembers) {
-				textArea.append(startingMember.getName() +  " " + startingMember.getContact() + " " + startingMember.getMemberId() +"\n");
+				textArea.append(startingMember.toString() +"\n");
 			}
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
@@ -85,7 +91,7 @@ public class LibGUI extends JFrame {
     			List<Member> searchedMembers = memberDAO.searchMembers(userInput);
     			
     			for (Member startingMember : searchedMembers) {
-    				textArea.append(startingMember.getName() + " " + startingMember.getContact() + " " + startingMember.getMemberId() +"\n");
+    				textArea.append(startingMember.toString() +"\n");
     			}
     		} catch (SQLException e2) {
     			// TODO Auto-generated catch block
@@ -107,7 +113,7 @@ public class LibGUI extends JFrame {
     			List<Member> startingMembers = memberDAO.getAllMembers();
     			
     			for (Member startingMember : startingMembers) {
-    				textArea.append(startingMember.getName() + " " + startingMember.getContact() + " " + startingMember.getMemberId() +"\n");
+    				textArea.append(startingMember.toString() +"\n");
     			}
     		} catch (SQLException e2) {
     			// TODO Auto-generated catch block
@@ -153,7 +159,7 @@ public class LibGUI extends JFrame {
     			List<Member> startingMembers = memberDAO.getAllMembers();
     			
     			for (Member startingMember : startingMembers) {
-    				textArea.append(startingMember.getName() + " " + startingMember.getContact() + " " + startingMember.getMemberId() +"\n");
+    				textArea.append(startingMember.toString() +"\n");
     			}
     		} catch (SQLException e2) {
     			// TODO Auto-generated catch block
@@ -190,7 +196,7 @@ public class LibGUI extends JFrame {
     			List<Member> startingMembers = memberDAO.getAllMembers();
     			
     			for (Member startingMember : startingMembers) {
-    				textArea.append(startingMember.getName() + " " + startingMember.getContact() + " " + startingMember.getMemberId() +"\n");
+    				textArea.append(startingMember.toString() +"\n");
     			}
     		} catch (SQLException e2) {
     			// TODO Auto-generated catch block
@@ -224,6 +230,50 @@ public class LibGUI extends JFrame {
         }
         );
         
+        JButton unpayedFinesButton = new JButton("unpaid fines");
+        unpayedFinesButton.addActionListener(e -> {
+            
+            textArea.setText("Unpaid Fines \n");
+            try {
+    			List<Fine> UnpaidFines = fineDAO.getUnpaidFines();
+    			
+    			for (Fine uFine : UnpaidFines) {
+    				textArea.append(uFine.toString() +"\n");
+    			}
+    		} catch (SQLException e2) {
+    			// TODO Auto-generated catch block
+    			e2.printStackTrace();
+    		}
+        }
+        );
+        
+        JButton addFineButton = new JButton("add Fine");
+        addFineButton.addActionListener(e -> {
+        	String userID = JOptionPane.showInputDialog("please enter their name:");
+        	String fineType = JOptionPane.showInputDialog("please enter their Contact:");
+        	String fineAmount = JOptionPane.showInputDialog("please enter their Contact:");
+        	
+        	
+        	
+        	
+            if (userID != null && fineType != null && fineAmount != null) {
+            	int n = Integer.parseInt(userID.trim());
+            	BigDecimal fValue = new BigDecimal(fineAmount);
+            	try {
+            		 fineDAO.addFine(n, fineType, fValue);
+                 }  catch (SQLException e1) {
+					// TODO Auto-generated catch block
+					e1.printStackTrace();
+				}
+            	
+            	 
+            } 
+        	
+            
+        }
+            
+        );
+        
         
         JPanel bottomPanel = new JPanel(new GridLayout(0, 4, 5, 5));
         
@@ -233,6 +283,8 @@ public class LibGUI extends JFrame {
         bottomPanel.add(updateButton);
         bottomPanel.add(deleteButton);
         bottomPanel.add(searchBooksButton);
+        bottomPanel.add(unpayedFinesButton);
+        bottomPanel.add(addFineButton);
         
         mainPanel.add(bottomPanel, BorderLayout.SOUTH);
 
