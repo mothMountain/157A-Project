@@ -68,6 +68,7 @@ public class LibGUI extends JFrame {
             if (userName != null && userContact != null) {
             	 try {
             		 memberDAO.addMember(userName, userContact);
+            		 showList(textArea, "Members", memberDAO.getAllMembers());
                  }  catch (SQLException e1) {
 					// TODO Auto-generated catch block
 					e1.printStackTrace();
@@ -261,6 +262,7 @@ public class LibGUI extends JFrame {
             	BigDecimal fValue = new BigDecimal(fineAmount);
             	try {
             		 fineDAO.addFine(n, fineType, fValue);
+            		 showList(textArea, "Unpaid Fines", fineDAO.getUnpaidFines());
                  }  catch (SQLException e1) {
 					// TODO Auto-generated catch block
 					e1.printStackTrace();
@@ -287,6 +289,7 @@ public class LibGUI extends JFrame {
             	
             	try {
             		 bookDAO.addBook(title, genre, ISBN);
+            		 showList(textArea, "Books", bookDAO.getAllBooks());
                  }  catch (SQLException e1) {
 					// TODO Auto-generated catch block
 					e1.printStackTrace();
@@ -366,7 +369,7 @@ public class LibGUI extends JFrame {
             try {
             	int n = Integer.parseInt(userInput.trim());
     			fineDAO.payFine(n,userInput2);
-    			
+    			showList(textArea, "Unpaid Fines", fineDAO.getUnpaidFines());
     			
     			
     		} catch (SQLException e2) {
@@ -418,6 +421,13 @@ public class LibGUI extends JFrame {
         
         add(mainPanel);
     }
+
+	private void showList(JTextArea textArea, String header, List<?> items) {
+		textArea.setText(header + " \n");
+		for (Object item : items) {
+			textArea.append(item.toString() + "\n");
+		}
+	}
 	
 	//Use LibDatabase to run program, only run LibGUI to test
 	public static void main(String[] args) {
