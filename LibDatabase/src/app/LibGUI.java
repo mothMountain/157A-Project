@@ -249,9 +249,9 @@ public class LibGUI extends JFrame {
         
         JButton addFineButton = new JButton("add Fine");
         addFineButton.addActionListener(e -> {
-        	String userID = JOptionPane.showInputDialog("please enter their name:");
-        	String fineType = JOptionPane.showInputDialog("please enter their Contact:");
-        	String fineAmount = JOptionPane.showInputDialog("please enter their Contact:");
+        	String userID = JOptionPane.showInputDialog("please enter their ID:");
+        	String fineType = JOptionPane.showInputDialog("please enter the reason for the fine:");
+        	String fineAmount = JOptionPane.showInputDialog("please enter the amount:");
         	
         	
         	
@@ -274,6 +274,126 @@ public class LibGUI extends JFrame {
             
         );
         
+        JButton addBookButton = new JButton("add book");
+        addBookButton.addActionListener(e -> {
+        	String title = JOptionPane.showInputDialog("please enter the title:");
+        	String genre = JOptionPane.showInputDialog("please enter the genre:");
+        	String ISBN = JOptionPane.showInputDialog("please enter the ISBN:");
+        	
+        	
+        	
+        	
+            if (title != null && genre != null && ISBN != null) {
+            	
+            	try {
+            		 bookDAO.addBook(title, genre, ISBN);
+                 }  catch (SQLException e1) {
+					// TODO Auto-generated catch block
+					e1.printStackTrace();
+				}
+            	
+            	 
+            } 
+        	
+            
+        }
+            
+        );
+        
+        JButton getCopiesButton = new JButton("get book copies");
+        getCopiesButton.addActionListener(e -> {
+        	String userInput = JOptionPane.showInputDialog("please enter the book's ID");
+        	if (userInput != null) {
+            textArea.setText("Book Copies \n");
+            try {
+            	int n = Integer.parseInt(userInput.trim());
+    			List<BookCopy> Copy = bookCopyDAO.getCopiesByBook(n);
+    			
+    			for (BookCopy bC : Copy) {
+    				textArea.append(bC.toString() +"\n");
+    			}
+    		} catch (SQLException e2) {
+    			// TODO Auto-generated catch block
+    			e2.printStackTrace();
+    		}
+        }}
+        );
+        
+        JButton getOverdueButton = new JButton("overdue books");
+        getOverdueButton.addActionListener(e -> {
+        	
+        	
+            textArea.setText("Overdue Books \n");
+            try {
+            	
+    			List<BorrowRecord> borrow = borrowDAO.getOverdue();
+    			
+    			for (BorrowRecord bR : borrow) {
+    				textArea.append(bR.toString() +"\n");
+    			}
+    		} catch (SQLException e2) {
+    			// TODO Auto-generated catch block
+    			e2.printStackTrace();
+    		}
+        }
+        );
+        
+        JButton memberFinesButton = new JButton("fines by member");
+        memberFinesButton.addActionListener(e -> {
+        	String userInput = JOptionPane.showInputDialog("please enter the member's ID");
+        	if (userInput != null) {
+            textArea.setText("Fines By Member \n");
+            try {
+            	int n = Integer.parseInt(userInput.trim());
+    			List<Fine> fines = fineDAO.getFinesByMember(n);
+    			
+    			for (Fine f : fines) {
+    				textArea.append(f.toString() +"\n");
+    			}
+    		} catch (SQLException e2) {
+    			// TODO Auto-generated catch block
+    			e2.printStackTrace();
+    		}
+        }}
+        );
+        
+        JButton payFineButton = new JButton("pay fine");
+        payFineButton.addActionListener(e -> {
+        	String userInput = JOptionPane.showInputDialog("please enter the fine's ID");
+        	String userInput2 = JOptionPane.showInputDialog("Cash or Card?");
+        	if (userInput != null && userInput2 != null) {
+            
+            try {
+            	int n = Integer.parseInt(userInput.trim());
+    			fineDAO.payFine(n,userInput2);
+    			
+    			
+    			
+    		} catch (SQLException e2) {
+    			// TODO Auto-generated catch block
+    			e2.printStackTrace();
+    		}
+        }}
+        );
+        
+        JButton showBranchsButton = new JButton("branches");
+        showBranchsButton.addActionListener(e -> {
+        	
+        	
+            textArea.setText("Branches \n");
+            try {
+            	
+    			List<Branch> branchs = branchDAO.getAllBranches();
+    			
+    			for (Branch b : branchs) {
+    				textArea.append(b.toString() +"\n");
+    			}
+    		} catch (SQLException e2) {
+    			// TODO Auto-generated catch block
+    			e2.printStackTrace();
+    		}
+        }
+        );
         
         JPanel bottomPanel = new JPanel(new GridLayout(0, 4, 5, 5));
         
@@ -282,9 +402,16 @@ public class LibGUI extends JFrame {
         bottomPanel.add(readButton);
         bottomPanel.add(updateButton);
         bottomPanel.add(deleteButton);
+        bottomPanel.add(addBookButton);
         bottomPanel.add(searchBooksButton);
+        bottomPanel.add(getCopiesButton);
+        bottomPanel.add(getOverdueButton);
         bottomPanel.add(unpayedFinesButton);
+        bottomPanel.add(memberFinesButton);
         bottomPanel.add(addFineButton);
+        bottomPanel.add(payFineButton);
+        bottomPanel.add(showBranchsButton);
+        
         
         mainPanel.add(bottomPanel, BorderLayout.SOUTH);
 
