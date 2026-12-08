@@ -382,7 +382,6 @@ public class LibGUI extends JFrame {
         JButton showBranchsButton = new JButton("branches");
         showBranchsButton.addActionListener(e -> {
         	
-        	
             textArea.setText("Branches \n");
             try {
             	
@@ -398,6 +397,47 @@ public class LibGUI extends JFrame {
         }
         );
         
+        JButton returnBookButton = new JButton("return book");
+        returnBookButton.addActionListener(e -> {
+        	String userInput = JOptionPane.showInputDialog("please enter the borrow ID");
+        	String userInput2 = JOptionPane.showInputDialog("please enter the branch ID");
+        	
+        	if (userInput != null && userInput2 != null) {
+            try {
+            	int n = Integer.parseInt(userInput.trim());
+            	int n2 = Integer.parseInt(userInput2.trim());
+    			borrowDAO.returnBook(n,n2);
+    			
+    			
+    		} catch (SQLException e2) {
+    			// TODO Auto-generated catch block
+    			e2.printStackTrace();
+    		}
+        }}
+        );
+        
+        
+     
+        
+        JButton takeBookButton = new JButton("borrow book");
+        takeBookButton.addActionListener(e -> {
+        	String userInput = JOptionPane.showInputDialog("please enter the member ID");
+        	String userInput2 = JOptionPane.showInputDialog("please enter the copy ID");
+        	
+        	if (userInput != null && userInput2 != null) {
+            try {
+            	int n = Integer.parseInt(userInput.trim());
+            	int n2 = Integer.parseInt(userInput2.trim());
+    			borrowDAO.checkoutBook(n,n2);
+    			
+    			
+    		} catch (SQLException e2) {
+    			// TODO Auto-generated catch block
+    			e2.printStackTrace();
+    		}
+        }}
+        );
+        
         JPanel bottomPanel = new JPanel(new GridLayout(0, 4, 5, 5));
         
         bottomPanel.add(createButton);
@@ -409,6 +449,8 @@ public class LibGUI extends JFrame {
         bottomPanel.add(searchBooksButton);
         bottomPanel.add(getCopiesButton);
         bottomPanel.add(getOverdueButton);
+        bottomPanel.add(takeBookButton);
+        bottomPanel.add(returnBookButton);
         bottomPanel.add(unpayedFinesButton);
         bottomPanel.add(memberFinesButton);
         bottomPanel.add(addFineButton);
