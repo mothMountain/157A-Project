@@ -22,7 +22,10 @@ public class LibGUI extends JFrame {
     }
 	
 	private void initUI() {
+		
+		//unused, kept to make implementing
 		AuthorDAO authorDAO = new AuthorDAO();
+		
 		BookCopyDAO bookCopyDAO = new BookCopyDAO();
 		BookDAO bookDAO = new BookDAO();
 		BorrowDAO borrowDAO = new BorrowDAO();
@@ -58,9 +61,9 @@ public class LibGUI extends JFrame {
         mainPanel.add(new JScrollPane(textArea), BorderLayout.CENTER);
 
         
-        //TODO: replace dialog box with function call
-        // this one should be an insert
-        // maybe adding new books or adding fines, or members (I can add more buttons for each different command)
+       
+        
+        // adds new members 
         JButton createButton = new JButton("create member");
         createButton.addActionListener(e -> {
         	String userName = JOptionPane.showInputDialog("please enter their name:");
@@ -102,10 +105,9 @@ public class LibGUI extends JFrame {
         }
         }
         );
-        //TODO: add function call
-        // the function should be a search command
-        // either we could have the user type in an sql command (not user friendly)
-        // or we could only search one table (probably books) by one of it's values (ISBN?) 
+        
+        // show all members
+        
         JButton readButton = new JButton("show all members");
         readButton.addActionListener(e -> {
             
@@ -122,8 +124,8 @@ public class LibGUI extends JFrame {
     		}
         }
         );
-        //TODO: replace dialog box with function call
-        // update member info or fines?
+        
+        // update member info
         //
         JButton updateButton = new JButton("update members");
         updateButton.addActionListener(e -> {
@@ -170,12 +172,12 @@ public class LibGUI extends JFrame {
             
         );
         //TODO: replace dialog box with function call
-        // delete fines or members? 
+        // delete members
         //
         JButton deleteButton = new JButton("delete member");
         deleteButton.addActionListener(e -> {
         	
-            //textArea.setText("SHOW UPDATED TABLE");
+            
             
             String userInput = JOptionPane.showInputDialog("delete which member? (please enter the ID):");
             if (userInput != null) {
