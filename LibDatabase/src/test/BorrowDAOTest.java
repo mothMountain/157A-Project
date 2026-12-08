@@ -1,4 +1,8 @@
-package app;
+package test;
+
+import dao.*;
+import db.*;
+import model.*;
 
 import java.time.LocalDate;
 

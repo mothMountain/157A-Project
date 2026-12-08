@@ -26,8 +26,8 @@ A three-tier Java desktop application (Java Swing + JDBC + MySQL) for managing a
    ```
 3. *(Optional)* If you want to initialize the database manually without running the Java app, execute the standalone SQL scripts in order:
    ```bash
-   mysql -u mydbuser -pmydbpass mydb < create_schema.sql
-   mysql -u mydbuser -pmydbpass mydb < initialize_data.sql
+   mysql -u mydbuser -pmydbpass mydb < sql/create_schema.sql
+   mysql -u mydbuser -pmydbpass mydb < sql/initialize_data.sql
    ```
 
 ## Setting Up and Running the Project
@@ -41,7 +41,7 @@ A three-tier Java desktop application (Java Swing + JDBC + MySQL) for managing a
    - Download `mysql-connector-j-<version>.jar` and add it to your IDE's **Referenced Libraries** / **Project Libraries** (in VS Code, set `"java.project.referencedLibraries"` in `settings.json` to the path of the `.jar`).
 3. **Compile and run from the terminal:**
    ```bash
-   javac -d LibDatabase/bin LibDatabase/src/module-info.java LibDatabase/src/app/*.java
+   javac -d LibDatabase/bin $(find LibDatabase/src -name "*.java")
    java -cp "LibDatabase/bin:/path/to/mysql-connector-j.jar" app.LibDatabase
    ```
    Running `app.LibDatabase` automatically resets and seeds all 10 tables in `mydb` via `DatabaseSetup.resetAndSeed(...)` and launches the `LibGUI` Swing window.

@@ -1,4 +1,7 @@
-package app;
+package dao;
+
+import db.DBConnection;
+import model.*;
 
 import java.math.BigDecimal;
 import java.sql.Connection;

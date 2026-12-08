@@ -1,4 +1,7 @@
-package app;
+package ui;
+
+import dao.*;
+import model.*;
 
 import javax.swing.*;
 import java.awt.*;

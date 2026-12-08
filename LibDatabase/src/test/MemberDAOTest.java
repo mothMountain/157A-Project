@@ -1,4 +1,8 @@
-package app;
+package test;
+
+import dao.*;
+import db.*;
+import model.*;
 
 public class MemberDAOTest {
     public static void main(String[] args) throws Exception {

@@ -1,4 +1,7 @@
-package app;
+package dao;
+
+import db.DBConnection;
+import model.*;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

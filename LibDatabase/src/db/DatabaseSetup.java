@@ -1,4 +1,4 @@
-package app;
+package db;
 
 import java.math.BigDecimal;
 import java.sql.Connection;
